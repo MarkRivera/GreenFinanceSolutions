@@ -29,6 +29,29 @@ public class JournalContext : DbContext
         modelBuilder.Entity<Account>()
             .Property(account => account.Type)
             .HasConversion<string>();
+        
+        // Seeding Accounts
+        modelBuilder.Entity<Account>().HasData(
+            new Account
+            {
+                Id = Guid.NewGuid(),
+                Name = "bank:incoming",
+                Type = AccountType.Assets
+            },
+            new Account
+            {
+                Id = Guid.NewGuid(),
+                Name = "escrow:pending_settlement",
+                Type = AccountType.Liabilities
+            },
+            new Account
+            {
+                Id = Guid.NewGuid(),
+                Name = "seller:123:balance",
+                Type = AccountType.Liabilities
+            }
+        );
+        
     }
 }
 
