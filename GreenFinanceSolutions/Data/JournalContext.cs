@@ -1,5 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
 
 namespace GreenFinanceSolutions.Data;
 
@@ -8,33 +7,24 @@ public class JournalContext : DbContext
     public DbSet<Transaction> Transactions { get; set; }
     public DbSet<JournalEntry> JournalEntries { get; set; }
     public DbSet<Account> Accounts { get; set; }
-
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    
+    public JournalContext(DbContextOptions<JournalContext> options) : base(options)
     {
-        var config = new ConfigurationBuilder()
-            .AddUserSecrets<JournalContext>()
-            .Build();
-        
-        optionsBuilder.UseNpgsql(config.GetConnectionString("DefaultConnection"));
     }
     
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Transaction>()
             .Property(t => t.CreatedAt)
-            .HasDefaultValueSql("NOW()");
+            .HasDefaultValueSql("NOW()"); 
 
         modelBuilder.Entity<Account>()
             .Property(a => a.CreatedAt)
             .HasDefaultValueSql("NOW()");
         
         modelBuilder.Entity<JournalEntry>()
-            .Property(journalEntry => journalEntry.CreditOrDebit)
-            .HasConversion<string>();
-        
-        modelBuilder.Entity<JournalEntry>()
             .Property(journalEntry => journalEntry.Amount)
-            .HasColumnType("numeric(18,2)");
+            .HasColumnType("bigint");
         
         modelBuilder.Entity<Account>()
             .Property(account => account.Type)
@@ -56,8 +46,7 @@ public class Transaction
 public class JournalEntry
 {
     public Guid Id { get; set; }
-    public decimal Amount { get; set; }
-    public CreditOrDebit CreditOrDebit { get; set; }
+    public long Amount { get; set; }
     
     public Guid AccountId { get; set; }
     public Account Account { get; set; } = null!;
@@ -73,4 +62,14 @@ public class Account
     public AccountType Type { get; set; }
     
     public DateTime CreatedAt { get; private set; }  // When created in the DB
+}
+
+public enum AccountType
+{
+    Dividends,
+    Expenses,
+    Assets,
+    Liabilities,
+    Equity,
+    Revenue
 }

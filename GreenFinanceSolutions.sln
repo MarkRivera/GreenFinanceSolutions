@@ -2,6 +2,8 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GreenFinanceSolutions", "GreenFinanceSolutions\GreenFinanceSolutions.csproj", "{F6F287E7-9D60-4D57-822C-08066107E0D6}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tests", "Tests\Tests.csproj", "{D730522E-891A-46BF-8346-15B66112795F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -12,5 +14,9 @@ Global
 		{F6F287E7-9D60-4D57-822C-08066107E0D6}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F6F287E7-9D60-4D57-822C-08066107E0D6}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F6F287E7-9D60-4D57-822C-08066107E0D6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D730522E-891A-46BF-8346-15B66112795F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D730522E-891A-46BF-8346-15B66112795F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D730522E-891A-46BF-8346-15B66112795F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D730522E-891A-46BF-8346-15B66112795F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
