@@ -4,7 +4,7 @@ namespace GreenFinanceSolutions.Domain;
 
 public class Accounting
 {
-    public static bool IsBalanced(IReadOnlyList<JournalEntry> lines)
+    public static bool IsBalanced(IReadOnlyList<Entry> lines)
     {
         long total = 0;
 
@@ -19,15 +19,13 @@ public class Accounting
         return total == 0;
     }
 
-    public static bool HasMinimumEntries(IReadOnlyList<JournalEntry> lines)
+    public static bool HasMinimumEntries(IReadOnlyList<Entry> lines)
     {
         return lines.Count >= 2;
     }
 
-    public static bool IsValidTransaction(Transaction transaction)
+    public static bool IsValidTransaction(IReadOnlyList<Entry> entries)
     {
-        var entries = transaction.JournalEntries;
-        
         return HasMinimumEntries(entries) && IsBalanced(entries);
     }
 }

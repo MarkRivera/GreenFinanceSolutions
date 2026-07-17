@@ -17,7 +17,7 @@ namespace GreenFinanceSolutions.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.8")
+                .HasAnnotation("ProductVersion", "10.0.4")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -44,9 +44,32 @@ namespace GreenFinanceSolutions.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Accounts");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("3b3e19e2-fce9-47c7-8d67-3f6eadaa838d"),
+                            CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "bank:incoming",
+                            Type = "Assets"
+                        },
+                        new
+                        {
+                            Id = new Guid("3b3e19e2-fce9-47c7-8d67-3f6eadaa838a"),
+                            CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "escrow:pending_settlement",
+                            Type = "Liabilities"
+                        },
+                        new
+                        {
+                            Id = new Guid("3b3e19e2-fce9-47c7-8d67-3f6eadaa838f"),
+                            CreatedAt = new DateTime(1, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "seller:123:balance",
+                            Type = "Liabilities"
+                        });
                 });
 
-            modelBuilder.Entity("GreenFinanceSolutions.Data.JournalEntry", b =>
+            modelBuilder.Entity("GreenFinanceSolutions.Data.Entry", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
@@ -55,12 +78,8 @@ namespace GreenFinanceSolutions.Migrations
                     b.Property<Guid>("AccountId")
                         .HasColumnType("uuid");
 
-                    b.Property<decimal>("Amount")
-                        .HasColumnType("numeric(18,2)");
-
-                    b.Property<string>("CreditOrDebit")
-                        .IsRequired()
-                        .HasColumnType("text");
+                    b.Property<long>("Amount")
+                        .HasColumnType("bigint");
 
                     b.Property<Guid>("TransactionId")
                         .HasColumnType("uuid");
@@ -71,7 +90,7 @@ namespace GreenFinanceSolutions.Migrations
 
                     b.HasIndex("TransactionId");
 
-                    b.ToTable("JournalEntries");
+                    b.ToTable("Entries");
                 });
 
             modelBuilder.Entity("GreenFinanceSolutions.Data.Transaction", b =>
@@ -97,7 +116,7 @@ namespace GreenFinanceSolutions.Migrations
                     b.ToTable("Transactions");
                 });
 
-            modelBuilder.Entity("GreenFinanceSolutions.Data.JournalEntry", b =>
+            modelBuilder.Entity("GreenFinanceSolutions.Data.Entry", b =>
                 {
                     b.HasOne("GreenFinanceSolutions.Data.Account", "Account")
                         .WithMany()
@@ -106,7 +125,7 @@ namespace GreenFinanceSolutions.Migrations
                         .IsRequired();
 
                     b.HasOne("GreenFinanceSolutions.Data.Transaction", "Transaction")
-                        .WithMany("JournalEntries")
+                        .WithMany("Entries")
                         .HasForeignKey("TransactionId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -118,7 +137,7 @@ namespace GreenFinanceSolutions.Migrations
 
             modelBuilder.Entity("GreenFinanceSolutions.Data.Transaction", b =>
                 {
-                    b.Navigation("JournalEntries");
+                    b.Navigation("Entries");
                 });
 #pragma warning restore 612, 618
         }
